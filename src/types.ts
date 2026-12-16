@@ -1,3 +1,8 @@
+// eslint-disable-next-line ts/no-empty-object-type
+export type SlugLocale = 'bg' | 'de' | 'sr' | 'uk' | (string & {})
+
+export type SlugMode = 'rfc3986' | 'pretty'
+
 // Define types for the slug function
 export interface SlugOptions {
   replacement?: string
@@ -6,8 +11,8 @@ export interface SlugOptions {
   remove?: RegExp | null
   lower?: boolean
   trim?: boolean
-  mode?: 'rfc3986' | 'pretty'
-  locale?: string
+  mode?: SlugMode
+  locale?: SlugLocale
   fallback?: boolean
   debug?: boolean
 }
@@ -20,7 +25,7 @@ export interface SlugModes {
 export interface SlugDefaults {
   charmap: Record<string, string>
   multicharmap: Record<string, string>
-  mode: 'rfc3986' | 'pretty'
+  mode: SlugMode
   modes: SlugModes
   fallback: boolean
 }
@@ -33,5 +38,5 @@ export interface SlugFunction {
   defaults: SlugDefaults
   reset: () => void
   extend: (customMap: Record<string, string>) => void
-  setLocale: (locale: string) => void
+  setLocale: (locale: SlugLocale) => void
 }
