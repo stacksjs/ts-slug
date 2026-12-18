@@ -59,7 +59,7 @@
     "release:patch": "bunx --bun @stacksjs/bumpx patch --recursive --commit --tag --push --yes"
   },
   "devDependencies": {
-    "better-dx": "^0.2.15"
+    "better-dx": "^0.2.47"
   },
   "git-hooks": {
     "pre-commit": {
@@ -71,6 +71,6 @@
     "commit-msg": "bunx gitlint --edit .git/COMMIT_EDITMSG"
   },
   "overrides": {
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   }
 }
